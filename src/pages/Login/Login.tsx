@@ -64,7 +64,7 @@ export default function AdminLogin() {
   return (
     <div className="admin-login-container">
       <div className="admin-login-left">
-        <div style={{padding:"10rem"}}>
+        <div style={{padding:"30%"}}>
         <img
           src={RawMango}
           alt="Natural Food"
