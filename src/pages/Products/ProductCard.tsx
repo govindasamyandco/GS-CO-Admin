@@ -39,6 +39,7 @@ export default function AdminProductCard({ product }: any) {
     const [editName, setEditName] = useState(product.name)
     const [editCategory, setEditCategory] = useState(product.category)
     const [editStock, setEditStock] = useState(product.stock)
+    const [editSize, setEditSize] = useState(product.size)
     const [editPrice, setEditPrice] = useState<number | undefined>(product.price)
     const [imageFile, setImageFile] = useState<File | null>(null)
     const [previewImage, setPreviewImage] = useState(product.image)
@@ -135,6 +136,7 @@ export default function AdminProductCard({ product }: any) {
             await axios.put(`https://gs-co-be.onrender.com/api/products/${product._id}`, {
                 name: editName,
                 category: editCategory,
+                size: editSize,
                 stock: editStock,
                 price: editPrice,
                 image: imageUrl,
@@ -246,22 +248,44 @@ export default function AdminProductCard({ product }: any) {
 
                 <Stack gap="md" p="md">
                     <div>
+                        <Group justify="space-between" align="center">
+                            <Text
+                                fw={700}
+                                size="lg"
+                                style={{
+                                    color: "#1e293b",
+                                    lineHeight: 1.3,
+                                }}
+                            >
+                                {product.name}
+                            </Text>
+
+                            {product.size && (
+                                <Badge
+                                    size="md"
+                                    color="orange"
+                                    variant="outline"
+                                    style={{
+                                        textTransform: "none",
+                                        fontWeight: 600,
+                                        letterSpacing: "0.3px",
+                                    }}
+                                >
+                                    {product.size}
+                                </Badge>
+                            )}
+                        </Group>
+
                         <Text
-                            fw={700}
-                            size="lg"
-                            style={{
-                                color: "#1e293b",
-                                lineHeight: 1.3,
-                                marginBottom: 4,
-                            }}
+                            size="sm"
+                            c="dimmed"
+                            tt="uppercase"
+                            fw={500}
+                            style={{ letterSpacing: "0.5px", marginTop: 4 }}
                         >
-                            {product.name}
-                        </Text>
-                        <Text size="sm" c="dimmed" tt="uppercase" fw={500} style={{ letterSpacing: "0.5px" }}>
                             {product.category}
                         </Text>
                     </div>
-
                     <Divider color="#e2e8f0" />
                     {product.price > 0
                         && <Group justify="space-between" align="center">
@@ -353,6 +377,20 @@ export default function AdminProductCard({ product }: any) {
                         placeholder="Enter category"
                         value={editCategory}
                         onChange={(e) => setEditCategory(e.currentTarget.value)}
+                        styles={{
+                            label: { fontWeight: 600, color: "#374151" },
+                            input: {
+                                borderColor: "#d1d5db",
+                                "&:focus": { borderColor: "#3b82f6" },
+                            },
+                        }}
+                    />
+
+                    <TextInput
+                        label="Size"
+                        placeholder="Enter Size"
+                        value={editSize}
+                        onChange={(e) => setEditSize(e.currentTarget.value)}
                         styles={{
                             label: { fontWeight: 600, color: "#374151" },
                             input: {

@@ -62,6 +62,7 @@ export default function AdminProducts() {
     const [opened, { open, close }] = useDisclosure(false);
     const [name, setName] = useState("");
     const [category, setCategory] = useState("");
+    const [size, setSize] = useState("");
     const [stock, setStock] = useState("");
     const [price, setPrice] = useState<number | undefined>();
     const [imageFile, setImageFile] = useState<File | null>(null);
@@ -114,7 +115,7 @@ export default function AdminProducts() {
             );
 
             const imageUrl = cloudinaryRes.data.secure_url;
-            const newProduct = { name, category, stock, price, image: imageUrl };
+            const newProduct = { name, category, stock, price, image: imageUrl, size };
 
             await axios.post("https://gs-co-be.onrender.com/api/addproduct", newProduct);
 
@@ -127,6 +128,7 @@ export default function AdminProducts() {
             setName("");
             setCategory("");
             setStock("");
+            setSize("");
             setPrice(undefined);
             setImageFile(null);
             close();
@@ -347,6 +349,20 @@ export default function AdminProducts() {
                         placeholder="Enter category"
                         value={category}
                         onChange={(e) => setCategory(e.currentTarget.value)}
+                        styles={{
+                            label: { fontWeight: 600, color: "#374151" },
+                            input: {
+                                borderColor: "#d1d5db",
+                                "&:focus": { borderColor: "#3b82f6" },
+                            },
+                        }}
+                    />
+
+                       <TextInput
+                        label="Size"
+                        placeholder="Enter Size"
+                        value={size}
+                        onChange={(e) => setSize(e.currentTarget.value)}
                         styles={{
                             label: { fontWeight: 600, color: "#374151" },
                             input: {
